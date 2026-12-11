@@ -24,6 +24,30 @@
           "value": "该猜想以根基商和不整除该数的最小素数给出一个充分条件，使幺因子和与无平方因子和之和至少为该数的两倍。"
         }
       },
+      "review": {
+        "boundary_cases": "At input one the prime factor product is empty, the radical is one, the least nondividing prime is two, and both divisor sums are one. The inequality holds with equality.",
+        "correspondence": {
+          "conclusion": "The sum of the two divisor sums is at least twice the input, including the possibility of equality.",
+          "correspondence": "The first indicator equals one precisely under the displayed strict hypothesis, and then the ordering requires the second indicator to be one. When the first indicator is zero, the order follows from the zero-or-one range.",
+          "definitions": "The radical is the product of the distinct prime factors, and the least nondividing prime is the smallest prime failing to divide the input. The two sums range over positive unitary divisors and positive squarefree divisors, respectively.",
+          "hypotheses": "The integer is positive and its quotient by its radical is strictly smaller than its least nondividing prime. The quotient is exact because the radical divides the input.",
+          "reviewer": "site-review-r5JXtN7-64TJQxXTooK3M2l2clXX5UQuoPire6yiPb8",
+          "scope": "The frozen Lean target covers the one comparison asserted by the two original OEIS entries for all positive integers. The Blueprint registers a full proof of this same conjecture.",
+          "source_statement": "Karttunen’s November 6, 2026 OEIS A401714 second formula entry and A401715 third formula entry place the radical quotient indicator below or equal to the combined divisor sum indicator at every positive index."
+        },
+        "dependencies": "The target uses Mathlib natural prime factors, divisors, coprimality, squarefreeness, and least-witness selection. The frozen target itself imports Mathlib.",
+        "domains": "Natural numbers with an explicit positivity hypothesis represent the positive input indices. Each divisor sum is over a finite set of positive divisors, and the squarefree test checks prime squares.",
+        "evidence": {
+          "audit_sha256": "376a90e49fb7e6506474c6e8a50d180a0ba0129ea94c918e99b71f8933a9f0a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e20e02f2db3b656f6efc5da92816fb0c81f448a7e65931f03b3ec4ed5d00adde"
+        },
+        "nonvacuity": "The condition holds at one since its quotient is one and its least nondividing prime is two. This index is present in both original sequences.",
+        "preparer": "site-publication-982acadcc73fae4df03991934c64e3c65f285368",
+        "reviewer": "site-review-r5JXtN7-64TJQxXTooK3M2l2clXX5UQuoPire6yiPb8",
+        "source_sha256": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85",
+        "target_digest": "7a0bea15b6a69b17e99f063368002f04c5e1ff808f3bcb8be9d82eedcbc1cedc"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "982acadcc73fae4df03991934c64e3c65f285368",
         "sha256": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a0bea15b6a69b17e99f063368002f04c5e1ff808f3bcb8be9d82eedcbc1cedc"
     }
   }
