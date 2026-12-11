@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible integer is one. Its radical equals one by the empty product, and the only positive divisor contributes one to each sum. The positivity binder excludes zero.",
+      "clause": "positive-integer-domain",
+      "conclusion": "The universal conclusion is the pointwise implication from the radical quotient comparison to the lower bound on the sum of the two divisor sums.",
+      "definitions": "Positive integers are represented by natural numbers together with a proof that zero is strictly smaller. On this domain the natural divisor finset enumerates the positive divisors.",
+      "dependencies": "The source offsets and the manuscript domain determine the range. The Lean binder uses the usual natural number order, and the two sums use the Mathlib natural divisor finset.",
+      "hypotheses": "Positivity determines the domain in both source offsets and in the Lean binder. The additional comparison of the radical quotient with the least nondividing prime stays inside this universal statement.",
+      "nonvacuity": "At one the least nondividing prime is two and the radical quotient is one, so both the domain and the strict antecedent are inhabited.",
+      "quantifiers": "Both OEIS offsets are one. The comparison is pointwise on the entire shared set of positive indices, expressed as universal quantification over a natural number and a witness of positivity.",
+      "scope_and_credit": "The full positive domain follows from Karttunen’s A401714 and A401715 entries. The frozen Lean formalization preserves that domain, including its first index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one there are no prime factors, so the natural number finset product is one, as the manuscript expressly records.",
+      "clause": "radical",
+      "conclusion": "The radical is the denominator in the antecedent. The consequent compares the two actual divisor sums with twice the original integer.",
+      "definitions": "The squarefree kernel in A401714 is the radical, formed by multiplying each prime divisor once. The Lean primeFactors finset product has this indexing, and the radical divides the original positive integer.",
+      "dependencies": "A401714 names the squarefree kernel at line five. Its PARI formula multiplies the prime bases. Lean uses the Mathlib prime factor finset and its product operation.",
+      "hypotheses": "The antecedent compares the integer divided by its radical with the least prime that fails to divide it. Because the radical divides the integer, natural number division yields the intended quotient exactly.",
+      "nonvacuity": "At four, using the distinct prime factor two gives radical two and quotient two. The least nondividing prime is three, so this example satisfies the antecedent.",
+      "quantifiers": "For each positive integer in the outer quantifier, the product ranges over the finite set of its distinct prime divisors.",
+      "scope_and_credit": "The radical quotient is part of Karttunen’s original A401714 definition. The fixed later theorem uses the same product over prime factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one, the minimum is two since two is prime and the sole positive divisor of one is one.",
+      "clause": "least-nondividing-prime",
+      "conclusion": "The minimum enters the antecedent. When that antecedent holds, the target asks for the joint divisor sum to be at least twice the input.",
+      "definitions": "Nat.find returns the least natural witness to being prime and failing to divide the input. The existence witness comes from a prime greater than the positive input, which cannot divide it.",
+      "dependencies": "The frozen witness uses Mathlib existence of arbitrarily large primes and the bound on a divisor of a positive natural number. Nat.find then supplies minimality.",
+      "hypotheses": "The least witness is the right-hand side of the strict radical quotient comparison. The existence construction uses only the already quantified positivity of the input.",
+      "nonvacuity": "At four the prime two divides the input and three fails to divide it, so the chosen prime is three and the quotient two is strictly smaller.",
+      "quantifiers": "For every positive input integer, the candidate witnesses range over natural numbers satisfying primality and nondivisibility.",
+      "scope_and_credit": "This is the least nondividing prime from Karttunen’s A401714 line five, with the same increasing prime search described by its PARI code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor one qualifies for both classes at every positive input. At input one, each sum consists of this sole term and the claimed bound is attained.",
+      "clause": "positive-divisor-sums",
+      "conclusion": "A401715 line five compares the sum of the two sums with twice the input. A divisor qualifying for both classes makes its contribution once in each sum, as the PARI definition also specifies.",
+      "definitions": "A divisor is unitary when its gcd with the complementary divisor is one. It is squarefree when no prime square divides it. Lean filters the same positive divisor finset by coprimality and Squarefree in the two respective sums.",
+      "dependencies": "The Mathlib divisors finset, Nat.Coprime and natural Squarefree give the actual sums. The fixed upstream EulerFormDivisorSum definitions use these same two filters.",
+      "hypotheses": "The divisor tests determine which terms are summed. The condition required of the input is the strict comparison of its radical quotient with its least nondividing prime.",
+      "nonvacuity": "At four the antecedent holds and the two classes yield sums five and three, giving eight, equal to twice four.",
+      "quantifiers": "For each positive input, both sums range over its positive divisors. The squarefree condition quantifies over all primes for each candidate divisor.",
+      "scope_and_credit": "The two divisor sums originate in Karttunen’s A401715 line five. The repository-developed proof uses the same sums and membership tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the antecedent is true and the conclusion holds with equality. At the first source-recorded difference, index 240, the first indicator is zero and the second is one, as permitted by the implication.",
+      "clause": "implication",
+      "conclusion": "In that case the second indicator must be one, which is the non-strict lower bound in Lean on the sum of the unitary and squarefree divisor sums.",
+      "definitions": "The first indicator is one precisely when the radical quotient is below the least nondividing prime. The second is one precisely when the combined divisor sums are at least twice the input.",
+      "dependencies": "The indicator definitions from the two OEIS entries and their shared offset suffice for the statement correspondence. The later fixed theorem proves the same implication on the Lean side.",
+      "hypotheses": "The two zero-or-one indicators are ordered with the first on the smaller side. The substantive case of this order is when the first indicator is one, which is the strict Lean antecedent.",
+      "nonvacuity": "At one the radical quotient is one and the least nondividing prime is two, so the displayed conditional requires its consequent at that index.",
+      "quantifiers": "The comparison holds pointwise at every index of the two positive-indexed sequences. Lean quantifies over every natural input with a proof of positivity.",
+      "scope_and_credit": "A401714 line nine and A401715 line ten state the same ordered comparison and credit Karttunen. Trureturing Theorem 1.2 proves that comparison in its expanded implication form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e20e02f2db3b656f6efc5da92816fb0c81f448a7e65931f03b3ec4ed5d00adde",
+  "repository": "lean4human/L4H-20261210-234841-95A3-KarttunenRadicalQuotientDivisorSum",
+  "reviewer_operation": "site-review-r5JXtN7-64TJQxXTooK3M2l2clXX5UQuoPire6yiPb8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both full archived OEIS entries at the fixed revision were checked. A401714 defines the radical quotient indicator on lines five and eight and asserts the comparison on line nine. A401715 defines the divisor sum indicator on line five, confirms the two contributions in its PARI formula on line twelve, and asserts the same comparison on line ten. Both offsets are one. Their recorded difference at index 240 confirms the direction of the comparison. The frozen README and Lean target retain the positive domain, the radical, the least nondividing prime, the two actual divisor sums, and the resulting implication. The two formula entries identify a single conjecture with no independently posed subquestions.",
+  "source_digest": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85",
+  "target_id": "proposition"
+}

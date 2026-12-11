@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variable $n$ ranges over all positive integers. Both divisor sums include $1$. The empty product gives $\\operatorname{rad}(1)=1$.",
+      "id": "positive-integer-domain",
+      "lean_fragment": "∀ (n : ℕ) (hn : 0 < n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\operatorname{rad}(n)$ be the product of the distinct prime divisors of $n$",
+      "id": "radical",
+      "lean_fragment": "let rad := n.primeFactors.prod (fun p => p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $q(n)$ be the least prime that does not divide $n$",
+      "id": "least-nondividing-prime",
+      "lean_fragment": "    let missingPrimeExists : ∃ p : ℕ, Nat.Prime p ∧ ¬ p ∣ n := by\n      obtain ⟨p, hnp, hp⟩ := Nat.exists_infinite_primes (n + 1)\n      exact ⟨p, hp, fun hpd =>\n        (Nat.not_le_of_gt (Nat.lt_of_succ_le hnp)) (Nat.le_of_dvd hn hpd)⟩\n    let q := Nat.find missingPrimeExists",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$U(n)=\\sum_{\\substack{d\\mid n\\\\\\gcd(d,n/d)=1}}d,\\qquad S(n)=\\sum_{\\substack{d\\mid n\\\\\\forall p\\in\\mathbb P,\\ p^2\\nmid d}}d.$$",
+      "id": "positive-divisor-sums",
+      "lean_fragment": "    let unitarySum := (n.divisors.filter (fun d => Nat.Coprime d (n / d))).sum (fun d => d)\n    let squarefreeSum := (n.divisors.filter Squarefree).sum (fun d => d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following implication for every positive integer.\n\n$$\\frac{n}{\\operatorname{rad}(n)}<q(n)\\quad\\Longrightarrow\\quad 2n\\le U(n)+S(n).$$",
+      "id": "implication",
+      "lean_fragment": "n / rad < q → 2 * n ≤ unitarySum + squarefreeSum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-982acadcc73fae4df03991934c64e3c65f285368",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full implication for every positive integer. It uses the least prime that fails to divide the integer and directly sums the positive divisors in each of the two classes.",
+      "credit": "Antti Karttunen proposed the conjecture in the On-Line Encyclopedia of Integer Sequences on November 6, 2026. Trureturing later proved the complete implication, as recorded in Theorem 1.2 of The radical quotient and two divisor sums.",
+      "motivation": "A quotient over the product of distinct prime factors, when smaller than the least nondividing prime, can force a lower bound on the combined sums of unitary and squarefree divisors.",
+      "statement": "For a positive integer $n$, let $\\operatorname{rad}(n)$ be the product of the distinct prime divisors of $n$, and let $q(n)$ be the least prime that does not divide $n$. Write $\\mathbb P$ for the set of primes. The sums of the positive unitary divisors and positive squarefree divisors are\n\n$$U(n)=\\sum_{\\substack{d\\mid n\\\\\\gcd(d,n/d)=1}}d,\\qquad S(n)=\\sum_{\\substack{d\\mid n\\\\\\forall p\\in\\mathbb P,\\ p^2\\nmid d}}d.$$\n\nProve the following implication for every positive integer.\n\n$$\\frac{n}{\\operatorname{rad}(n)}<q(n)\\quad\\Longrightarrow\\quad 2n\\le U(n)+S(n).$$",
+      "title": "Karttunen’s radical quotient and divisor-sum conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 对每个正整数陈述完整蕴含，取不整除该数的最小素数，并分别对两类正因子直接求和。因子一在两个和中各计一次。",
+      "credit": "Antti Karttunen 于 2026 年 11 月 6 日在整数数列在线百科全书提出这一猜想。Trureturing 后来证明了完整蕴含，解答见《根基商与两类因子和》定理 1.2。",
+      "motivation": "正整数除以其不同素因子之积所得的商，若小于不整除该数的最小素数，就足以保证幺因子和与无平方因子和合起来至少是该数的两倍。",
+      "statement": "对正整数 $n$，记 $\\operatorname{rad}(n)$ 为 $n$ 的不同素因子的乘积，记 $q(n)$ 为不整除 $n$ 的最小素数。记 $\\mathbb P$ 为素数集合。$n$ 的正幺因子之和 $U(n)$ 与正无平方因子之和 $S(n)$ 分别定义为\n\n$$U(n)=\\sum_{\\substack{d\\mid n\\\\\\gcd(d,n/d)=1}}d,\\qquad S(n)=\\sum_{\\substack{d\\mid n\\\\\\forall p\\in\\mathbb P,\\ p^2\\nmid d}}d.$$\n\n证明每个正整数都满足以下蕴含。\n\n$$\\frac{n}{\\operatorname{rad}(n)}<q(n)\\quad\\Longrightarrow\\quad 2n\\le U(n)+S(n).$$",
+      "title": "Karttunen 的根基商与因子和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234841-95A3-KarttunenRadicalQuotientDivisorSum",
+  "review_scope": {
+    "boundary_cases": "At input one the prime factor product is empty, the radical is one, the least nondividing prime is two, and both divisor sums are one. The inequality holds with equality.",
+    "correspondence": {
+      "conclusion": "The sum of the two divisor sums is at least twice the input, including the possibility of equality.",
+      "correspondence": "The first indicator equals one precisely under the displayed strict hypothesis, and then the ordering requires the second indicator to be one. When the first indicator is zero, the order follows from the zero-or-one range.",
+      "definitions": "The radical is the product of the distinct prime factors, and the least nondividing prime is the smallest prime failing to divide the input. The two sums range over positive unitary divisors and positive squarefree divisors, respectively.",
+      "hypotheses": "The integer is positive and its quotient by its radical is strictly smaller than its least nondividing prime. The quotient is exact because the radical divides the input.",
+      "reviewer": "site-review-r5JXtN7-64TJQxXTooK3M2l2clXX5UQuoPire6yiPb8",
+      "scope": "The frozen Lean target covers the one comparison asserted by the two original OEIS entries for all positive integers. The Blueprint registers a full proof of this same conjecture.",
+      "source_statement": "Karttunen’s November 6, 2026 OEIS A401714 second formula entry and A401715 third formula entry place the radical quotient indicator below or equal to the combined divisor sum indicator at every positive index."
+    },
+    "dependencies": "The target uses Mathlib natural prime factors, divisors, coprimality, squarefreeness, and least-witness selection. The frozen target itself imports Mathlib.",
+    "domains": "Natural numbers with an explicit positivity hypothesis represent the positive input indices. Each divisor sum is over a finite set of positive divisors, and the squarefree test checks prime squares.",
+    "nonvacuity": "The condition holds at one since its quotient is one and its least nondividing prime is two. This index is present in both original sequences.",
+    "preparer": "site-publication-982acadcc73fae4df03991934c64e3c65f285368",
+    "reviewer": "site-review-r5JXtN7-64TJQxXTooK3M2l2clXX5UQuoPire6yiPb8",
+    "source_sha256": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85",
+    "target_digest": "7a0bea15b6a69b17e99f063368002f04c5e1ff808f3bcb8be9d82eedcbc1cedc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A401714, second formula entry, archived line 9. OEIS A401715, third formula entry, archived line 10. The sequence definitions are on line 5 of each record, and both sequences start at index one.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen posed the conjecture in OEIS A401714 and A401715. Trureturing's theorem on the divisor-sum implication proves it for every positive integer.",
+    "revision": "982acadcc73fae4df03991934c64e3c65f285368",
+    "sha256": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85"
+  },
+  "source_digest": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85",
+  "sources": {
+    "README.md": {
+      "sha256": "d15c64fdc7b9626fe95c5934f8bc36de1659a79006971934f5bfd7b9966fdf85"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n),\n    let rad := n.primeFactors.prod (fun p => p)\n    let missingPrimeExists : ∃ p : ℕ, Nat.Prime p ∧ ¬ p ∣ n := by\n      obtain ⟨p, hnp, hp⟩ := Nat.exists_infinite_primes (n + 1)\n      exact ⟨p, hp, fun hpd =>\n        (Nat.not_le_of_gt (Nat.lt_of_succ_le hnp)) (Nat.le_of_dvd hn hpd)⟩\n    let q := Nat.find missingPrimeExists\n    let unitarySum := (n.divisors.filter (fun d => Nat.Coprime d (n / d))).sum (fun d => d)\n    let squarefreeSum := (n.divisors.filter Squarefree).sum (fun d => d)\n    n / rad < q → 2 * n ≤ unitarySum + squarefreeSum\n",
+    "state": "preparing",
+    "target_digest": "7a0bea15b6a69b17e99f063368002f04c5e1ff808f3bcb8be9d82eedcbc1cedc"
+  },
+  "target_id": "proposition"
+}
