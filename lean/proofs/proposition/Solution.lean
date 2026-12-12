@@ -2,5 +2,11 @@
 import Target
 import D5.S3.Arith.Divisors.KarttunenA401714
 
-theorem wishpool_solution : wishpool_target_prop :=
-  D5.S3.Arith.Divisors.KarttunenA401714.result
+open D5.S3.Arith.Divisors D5.S3.Arith.EulerFormDivisorSum in
+theorem wishpool_solution : wishpool_target_prop := by
+  intro n hn rad missingPrimeExists q unitarySum squarefreeSum hmissing
+  apply UnitaryProductBridge.unitary_squarefree_ge_twice_of_support n hn.ne'
+  intro p hp hp_le
+  by_contra hp_not_dvd
+  have hq_le : q ≤ p := Nat.find_min' missingPrimeExists ⟨hp, hp_not_dvd⟩
+  exact (Nat.not_lt_of_ge (Nat.le_trans hq_le hp_le)) hmissing
